@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#081219" />
+    <title>Safe Passage</title>
+    <meta
+      name="description"
+      content="A solo first-person rescue in Kisiwa. Rescue Amina, choose a path through the freight yard and escape a pursuit at sea."
+    />
+    <meta property="og:title" content="SAFE PASSAGE" />
+    <meta
+      property="og:description"
+      content="Rescue Amina and outrun the patrol boats in a seven-objective solo campaign."
+    />
+    <meta property="og:image" content="art/cover.webp" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="crest" viewBox="0 0 50 50">
+        <path
+          d="M25 1L48 24 25 48 2 24Z M8 30L17 25 25 28 33 25 42 30 M15 37L25 33 35 37 M20 24L22 14H28L30 24 M21 11H29 M25 10V6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+        />
+        <path d="M31 13L43 11V15Z M19 13L7 11V15Z" fill="currentColor" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M5 2L21 12 5 22Z" /></symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M2 9H7L13 4V20L7 15H2Z" />
+        <path
+          class="audible"
+          d="M16 8Q20 12 16 16M19 5Q26 12 19 19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path class="muted" d="M16 9L22 15M16 15L22 9" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path
+          d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"
+          stroke-width="2.2"
+          stroke="currentColor"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          d="M6 6H18Q21 6 22 16C22 19 20 20 18 18L15 15H9L6 18C4 20 2 19 2 16Q3 6 6 6Z M6 11H11M8.5 8.5V13.5 M15 11H16 M17 9H18"
+        />
+      </symbol>
+      <symbol id="screen" viewBox="0 0 24 24">
+        <rect
+          x="1.6"
+          y="4.5"
+          width="20.8"
+          height="15"
+          rx="1.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        />
+        <path d="M10 8L16 12 10 16Z" />
+      </symbol>
+      <symbol id="reload" viewBox="0 0 24 24">
+        <path
+          d="M19 8A8 8 0 1 0 20 15M20 3V9H14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        />
+      </symbol>
+      <symbol id="aim" viewBox="0 0 24 24">
+        <path d="M12 1V7M12 17V23M1 12H7M17 12H23" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none" />
+        <circle cx="12" cy="12" r="1.6" />
+      </symbol>
+    </svg>
+    <main id="game">
+      <canvas id="city" hidden></canvas>
+      <canvas id="hud" hidden></canvas>
+      <section id="lobby">
+        <div class="keyart"></div>
+        <div class="vignette"></div>
+        <div id="top">
+          <div class="place">
+            <svg><use href="#crest" /></svg>
+            <div>
+              <b>KISIWA</b>
+              <small data-i="coast"></small>
+            </div>
+          </div>
+          <div class="tools">
+            <button id="audio" class="icon" aria-label="Sound">
+              <svg><use href="#volume" /></svg>
+            </button>
+            <button id="full" class="icon" aria-label="Full screen">
+              <svg><use href="#expand" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="title">
+          <div class="eyebrow" data-i="kicker"></div>
+          <h1 lang="en">
+            <span>SAFE</span>
+            <span>PASSAGE</span>
+          </h1>
+          <p data-i="story"></p>
+          <div class="mainbuttons">
+            <button id="begin" class="primary" disabled>
+              <svg><use href="#play" /></svg>
+              <span data-i="loading"></span>
+            </button>
+            <button id="resumeSave" hidden><span data-i="continue"></span></button>
+          </div>
+          <div class="subbuttons">
+            <button id="film">
+              <svg><use href="#screen" /></svg>
+              <span data-i="trailer"></span>
+            </button>
+            <button id="learn">
+              <svg><use href="#pad" /></svg>
+              <span data-i="controls"></span>
+            </button>
+          </div>
+        </div>
+        <footer>
+          <div class="difficulty">
+            <span data-i="difficulty"></span>
+            <button id="level"></button>
+          </div>
+          <div class="mark" id="record" style="white-space: pre">18:40 / EAT</div>
+        </footer>
+      </section>
+      <div id="buttons" hidden>
+        <button id="pause" aria-label="Pause" class="icon">II</button>
+        <div id="mobile" hidden>
+          <div id="stick"><i></i></div>
+          <button class="fire circle" aria-label="Fire" data-key="fire">
+            <svg><use href="#aim" /></svg>
+          </button>
+          <button class="focus circle" data-key="zoom" aria-label="Zoom">
+            <svg><use href="#aim" /></svg>
+          </button>
+          <button class="refill circle" data-key="reload" aria-label="Reload">
+            <svg><use href="#reload" /></svg>
+          </button>
+          <button id="use" data-key="use" class="primary" data-i="use" hidden></button>
+        </div>
+      </div>
+      <video
+        id="movie"
+        src="art/trailer.mp4"
+        poster="art/cover.webp"
+        playsinline
+        preload="none"
+        aria-label="Safe Passage trailer"
+        hidden
+      ></video>
+      <button id="skip" data-i="skip" hidden></button>
+      <section id="end" hidden></section>
+      <section id="modal" hidden><div id="panel" role="dialog" aria-modal="true"></div></section>
+      <div role="status" id="status" hidden></div>
+    </main>
+    <script src="js/sample.js"></script>
+    <script src="js/harbor.js"></script>
+    <script src="js/mission.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/reel.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
