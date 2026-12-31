@@ -2,10 +2,9 @@
 
 A single-player, first-person rescue game built with JavaScript and WebGL 2. Amina’s last radio signal came from a market in Kisiwa, a fictional port on the East African coast. Find her in the old town and get her to the pier. Once she takes the helm, the chase is yours to stop.
 
-**[Play in your browser](https://last-night-of-dictatorship.musicalchestnut129.chatgpt.site/)** · [Download for offline play](https://github.com/masoncodeworks/safe-passage/releases) · [Watch the 15-second trailer](art/trailer.mp4)
+**[Play in your browser](https://masoncodeworks.github.io/safe-passage/)** · [Download for offline play](https://github.com/masoncodeworks/safe-passage/releases) · [Watch the 15-second trailer](art/trailer.mp4)
 
-[![Safe Passage cover art showing the port of Kisiwa at sunset](art/cover.webp)](https://last-night-of-dictatorship.musicalchestnut129.chatgpt.site/)
-
+[![Safe Passage cover art showing the port of Kisiwa at sunset](art/cover.webp)](https://masoncodeworks.github.io/safe-passage/)
 ## Play
 
 **Online** — Open the game in a browser that supports WebGL 2. Select **Story** for more aim assistance or **Veteran** for a tougher fight. Choose **Start mission** and look for the radio by the market arch.
